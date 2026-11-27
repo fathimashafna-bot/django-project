@@ -49,6 +49,8 @@ python manage.py runserver
 
 Open <http://127.0.0.1:8000/>. The database is the local `db.sqlite3` file. No separate frontend build is required.
 
+The Render runtime is pinned to Python 3.12 in `.python-version` to match the pinned NumPy and SciPy versions. Windows-only packages in `requirements.txt` are installed only on Windows.
+
 For production, set a private `DJANGO_SECRET_KEY`, set `DJANGO_DEBUG=0`, configure `DJANGO_ALLOWED_HOSTS`, use HTTPS, and add authentication and access controls before collecting any sensitive data. This sample app has no user accounts; browser-session separation is not a production security boundary.
 
 ## Train with HMD data
