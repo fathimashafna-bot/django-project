@@ -51,7 +51,9 @@ Open <http://127.0.0.1:8000/>. The database is the local `db.sqlite3` file. No s
 
 The Render runtime is pinned to Python 3.12 in `.python-version` to match the pinned NumPy and SciPy versions. Windows-only packages in `requirements.txt` are installed only on Windows.
 
-For production, set a private `DJANGO_SECRET_KEY`, set `DJANGO_DEBUG=0`, configure `DJANGO_ALLOWED_HOSTS`, use HTTPS, and add authentication and access controls before collecting any sensitive data. This sample app has no user accounts; browser-session separation is not a production security boundary.
+For a Render web service, set the Start Command to `gunicorn lifespan_project.wsgi:application`. This project uses the `lifespan_project` Django package; `config.wsgi:application` will fail because no `config` module exists.
+
+For production, set a private `DJANGO_SECRET_KEY`, set `DJANGO_DEBUG=0`, configure `DJANGO_ALLOWED_HOSTS`, and use HTTPS. On Render, the service's `RENDER_EXTERNAL_HOSTNAME` is automatically allowed; add any custom domains to `DJANGO_ALLOWED_HOSTS`. Add authentication and access controls before collecting any sensitive data. This sample app has no user accounts; browser-session separation is not a production security boundary.
 
 ## Train with HMD data
 
