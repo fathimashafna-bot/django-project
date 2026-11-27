@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315a4b">
+  <title>{% block title %}LIFESPAN — A thoughtful look at longevity{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}" aria-label="LIFESPAN home">
+      <span class="brand-mark">L</span>
+      <span>LIFESPAN<span class="brand-period">.</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'assessment' %}">Assessment</a>
+      <a href="{% url 'analysis' %}">What If?</a>
+      <a href="{% url 'history' %}">History</a>
+    </nav>
+    <a class="nav-cta" href="{% url 'assessment' %}">Begin assessment <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    {% if messages %}
+      <div class="message-stack">
+        {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark">L</span><span>LIFESPAN<span class="brand-period">.</span></span></a>
+    <p>Population patterns, thoughtfully explained. Not medical advice.</p>
+    <a href="{% url 'about' %}">How it works</a>
+  </footer>
+  <script src="{% static 'js/app.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

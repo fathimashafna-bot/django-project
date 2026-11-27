@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Lifestyle & scenario analysis — LIFESPAN{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+  <span class="eyebrow">Interactive analysis · scenario lab</span>
+  <h1>What <em>If?</em></h1>
+  <p>Change hypothetical sleep, food, and exercise inputs and compare the model's estimates. The comparison is an association shown by this model—not a promise or a prediction of what changing a habit would do in real life.</p>
+</section>
+{% if assessment.estimate_mode == "demo" %}
+<div class="analysis-caution"><span>i</span><p><strong>Synthetic demonstration mode:</strong> The demo model includes sleep, food, and exercise fields, but it was trained on generated examples with arbitrary patterns—not observed human outcomes. Its comparisons are fictional and not scientifically validated.</p></div>
+{% else %}
+<div class="analysis-caution"><span>i</span><p><strong>Population-model limitation:</strong> HMD life tables do not include sleep, food, or exercise. This model cannot estimate their effect, so changing these inputs will leave its population estimate unchanged. The comparison is not causal.</p></div>
+{% endif %}
+<section class="analysis-layout">
+  <article class="dashboard-card scenario-card">
+    <span class="eyebrow">Your latest assessment</span>
+    <h2>Build a What If? scenario</h2>
+    <p class="muted">Your other answers stay the same. Change any of these to see how this model responds.</p>
+    <form method="post" class="scenario-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="what-if-group"><h3>Sleep</h3><div class="form-field">{{ form.sleep_hours.label_tag }}{{ form.sleep_hours }}{{ form.sleep_hours.errors }}</div></div>
+      <div class="what-if-group"><h3>Food habits</h3><div class="form-grid">
+        <div class="form-field">{{ form.diet_type.label_tag }}{{ form.diet_type }}{{ form.diet_type.errors }}</div>
+        <div class="form-field">{{ form.overall_diet.label_tag }}{{ form.overall_diet }}{{ form.overall_diet.errors }}</div>
+        <div class="form-field">{{ form.fruit_frequency.label_tag }}{{ form.fruit_frequency }}{{ form.fruit_frequency.errors }}</div>
+        <div class="form-field">{{ form.vegetable_frequency.label_tag }}{{ form.vegetable_frequency }}{{ form.vegetable_frequency.errors }}</div>
+      </div></div>
+      <div class="what-if-group"><h3>Exercise &amp; activity</h3><div class="form-grid">
+        <div class="form-field">{{ form.exercise_minutes.label_tag }}{{ form.exercise_minutes }}{{ form.exercise_minutes.errors }}</div>
+        <div class="form-field">{{ form.activity_level.label_tag }}{{ form.activity_level }}{{ form.activity_level.errors }}</div>
+      </div></div>
+      <button class="button button-primary" type="submit">Compare What If? <span aria-hidden="true">→</span></button>
+    </form>
+  </article>
+  <article class="dashboard-card comparison-card">
+    <span class="eyebrow">Comparison</span>
+    {% if scenario %}
+      {% if scenario.mode == "demo" %}<span class="mini-tag">Synthetic demo only</span>{% else %}<span class="mini-tag">Population model · lifestyle inputs unsupported</span>{% endif %}
+      <h2>Your model comparison</h2>
+      <div class="comparison-numbers">
+        <div><span>Original estimate</span><strong>{{ assessment.estimate_remaining_years|floatformat:0 }} <small>years</small></strong></div>
+        <span class="comparison-arrow">→</span>
+        <div><span>What If? estimate</span><strong>{{ scenario.remaining_years|floatformat:0 }} <small>years</small></strong></div>
+      </div>
+      <div class="delta-note">Difference between model outputs: <strong>{% if delta_years >= 0 %}+{% endif %}{{ delta_years|floatformat:1 }} years</strong>. This is not a causal effect or a guaranteed outcome.</div>
+      <p class="muted">{{ scenario.data_note }}</p>
+    {% else %}
+      <div class="comparison-placeholder"><span>✳</span><h2>Your comparison will appear here</h2><p>Adjust sleep, food habits, or exercise and compare the model's estimate with your original assessment.</p></div>
+    {% endif %}
+  </article>
+</section>
+<section class="factor-grid">
+  <article class="factor-card"><span class="factor-symbol">↗</span><h3>Sleep &amp; recovery</h3><p>Explore a different number of sleeping hours. The demo response is synthetic; an HMD model has no sleep data.</p></article>
+  <article class="factor-card"><span class="factor-symbol">◌</span><h3>Food habits</h3><p>Compare dietary preference and fruit or vegetable frequency. These are not available in HMD mortality tables.</p></article>
+  <article class="factor-card"><span class="factor-symbol">✳</span><h3>Exercise &amp; activity</h3><p>Try a different activity level or daily exercise duration. These changes do not imply causal health effects.</p></article>
+</section>
+{% endblock %}

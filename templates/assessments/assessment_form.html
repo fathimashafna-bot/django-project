@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Life expectancy assessment — LIFESPAN{% endblock %}
+{% block content %}
+<section class="page-hero form-intro">
+  <span class="eyebrow">Your assessment · about 4 minutes</span>
+  <h1>A fuller picture, <em>with care.</em></h1>
+  <p>Share broad, non-identifying information. Your lifestyle and medical answers are collected for this demonstration, but a real HMD-trained model cannot use them.</p>
+  <div class="notice notice-warm"><strong>Before you begin</strong><span>Results are population-based estimates, not personal medical predictions. Do not enter names or identifying details.</span></div>
+</section>
+<form method="post" class="assessment-form">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  <section class="form-section">
+    <div class="form-section-title"><span class="section-number">01</span><div><h2>Personal information</h2><p>These are the only personal fields supported by real population life tables.</p></div></div>
+    <div class="form-grid">
+      <div class="form-field">{{ form.age.label_tag }}{{ form.age }}{{ form.age.errors }}</div>
+      <div class="form-field">{{ form.gender.label_tag }}{{ form.gender }}{{ form.gender.errors }}<small>Population source uses female/male categories; “prefer not” averages those tables.</small></div>
+      <div class="form-field">{{ form.height_cm.label_tag }}{{ form.height_cm }}{{ form.height_cm.errors }}</div>
+      <div class="form-field">{{ form.weight_kg.label_tag }}{{ form.weight_kg }}{{ form.weight_kg.errors }}<small>Estimated BMI: <strong id="bmi-value">—</strong> <span id="bmi-category"></span></small></div>
+      <div class="form-field">{{ form.country_code.label_tag }}{{ form.country_code }}{{ form.country_code.errors }}<small>A real population estimate requires life-table data for the selected country/area.</small></div>
+      <div class="form-field">{{ form.occupation.label_tag }}{{ form.occupation }}{{ form.occupation.errors }}<small>Optional. Not used by the population model.</small></div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="form-section-title"><span class="section-number">02</span><div><h2>Food &amp; nutrition</h2><p>These details are not present in the HMD mortality data.</p></div></div>
+    <div class="form-grid">
+      <div class="form-field">{{ form.diet_type.label_tag }}{{ form.diet_type }}{{ form.diet_type.errors }}</div>
+      <div class="form-field">{{ form.overall_diet.label_tag }}{{ form.overall_diet }}{{ form.overall_diet.errors }}</div>
+      <div class="form-field">{{ form.fruit_frequency.label_tag }}{{ form.fruit_frequency }}{{ form.fruit_frequency.errors }}</div>
+      <div class="form-field">{{ form.vegetable_frequency.label_tag }}{{ form.vegetable_frequency }}{{ form.vegetable_frequency.errors }}</div>
+      <div class="form-field">{{ form.processed_food_frequency.label_tag }}{{ form.processed_food_frequency }}{{ form.processed_food_frequency.errors }}</div>
+      <div class="form-field">{{ form.fast_food_frequency.label_tag }}{{ form.fast_food_frequency }}{{ form.fast_food_frequency.errors }}</div>
+      <div class="form-field">{{ form.sugary_food_frequency.label_tag }}{{ form.sugary_food_frequency }}{{ form.sugary_food_frequency.errors }}</div>
+      <div class="form-field">{{ form.water_liters.label_tag }}{{ form.water_liters }}{{ form.water_liters.errors }}</div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="form-section-title"><span class="section-number">03</span><div><h2>Sleep patterns</h2><p>Sleep responses are stored but are not model features.</p></div></div>
+    <div class="form-grid">
+      <div class="form-field">{{ form.sleep_hours.label_tag }}{{ form.sleep_hours }}{{ form.sleep_hours.errors }}</div>
+      <div class="form-field">{{ form.sleep_quality.label_tag }}{{ form.sleep_quality }}{{ form.sleep_quality.errors }}</div>
+      <div class="form-field">{{ form.sleep_schedule.label_tag }}{{ form.sleep_schedule }}{{ form.sleep_schedule.errors }}</div>
+      <label class="checkbox-card">{{ form.sleep_disturbances }}<span>Frequent sleep disturbances</span></label>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="form-section-title"><span class="section-number">04</span><div><h2>Lifestyle</h2><p>These responses are not used in HMD-trained estimates.</p></div></div>
+    <div class="form-grid">
+      <div class="form-field">{{ form.activity_level.label_tag }}{{ form.activity_level }}{{ form.activity_level.errors }}</div>
+      <div class="form-field">{{ form.exercise_minutes.label_tag }}{{ form.exercise_minutes }}{{ form.exercise_minutes.errors }}</div>
+      <div class="form-field">{{ form.smoking_status.label_tag }}{{ form.smoking_status }}{{ form.smoking_status.errors }}</div>
+      <div class="form-field">{{ form.alcohol_use.label_tag }}{{ form.alcohol_use }}{{ form.alcohol_use.errors }}</div>
+      <label class="checkbox-card">{{ form.sedentary }}<span>I spend most of my day sitting</span></label>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="form-section-title"><span class="section-number">05</span><div><h2>Medical history</h2><p>Sensitive details are optional and are not model features. This development app stores them locally.</p></div></div>
+    <fieldset class="condition-fieldset"><legend>{{ form.medical_conditions.label }}</legend>{{ form.medical_conditions }}{{ form.medical_conditions.errors }}</fieldset>
+    <label class="checkbox-card checkbox-wide">{{ form.family_history }}<span>Family history of major diseases</span></label>
+  </section>
+  <div class="form-submit-row"><p>By continuing, you understand these are educational estimates, not medical guidance.</p><button class="button button-primary" type="submit">See my results <span aria-hidden="true">↗</span></button></div>
+</form>
+{% endblock %}

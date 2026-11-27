@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Your results — LIFESPAN{% endblock %}
+{% block content %}
+<section class="page-hero compact results-heading">
+  <span class="eyebrow">Assessment complete · {{ assessment.created_at|date:"M j, Y" }}</span>
+  <h1>A population lens, <em>not a prophecy.</em></h1>
+  <p>Here is what this model can—and cannot—say from the information available.</p>
+</section>
+{% if estimate.mode == "demo" %}
+<div class="mode-banner mode-demo"><span class="mode-icon">✳</span><div><strong>Synthetic demonstration mode</strong><p>This model was trained on generated examples, not human outcomes. Its numbers and apparent factor relationships are invented and not scientifically validated.</p></div></div>
+{% else %}
+<div class="mode-banner"><span class="mode-icon">◉</span><div><strong>Population life-table estimate</strong><p>Historical period mortality patterns are held constant. Lifestyle and medical answers were not used.</p></div></div>
+{% endif %}
+<section class="results-grid">
+  <article class="result-primary">
+    <span class="eyebrow eyebrow-light">Estimated remaining life expectancy</span>
+    <div class="result-number">~{{ estimate.remaining_years|floatformat:0 }}<span>years</span></div>
+    <p>Age today: {{ assessment.age }} <span class="result-separator">·</span> Statistical age at death: about {{ estimate.remaining_years|add:assessment.age|floatformat:0 }}</p>
+    <small>This is a population statistic, rounded to whole years for display—not a personal countdown.</small>
+  </article>
+  <article class="result-side">
+    <span class="eyebrow">Your profile</span>
+    <div class="profile-stat"><span>Country / area</span><strong>{{ assessment.get_country_code_display }}</strong></div>
+    <div class="profile-stat"><span>Recorded sex category</span><strong>{{ assessment.get_gender_display }}</strong></div>
+    <div class="profile-stat"><span>BMI (calculated)</span><strong>{{ assessment.bmi }}</strong></div>
+    <a class="text-link" href="{% url 'assessment' %}">Create another assessment <span aria-hidden="true">→</span></a>
+  </article>
+</section>
+<section class="dashboard-grid">
+  <article class="dashboard-card chart-card">
+    <div class="card-heading"><div><span class="eyebrow">Survival illustration</span><h2>Population probability over time</h2></div><span class="chart-badge">Not an individual forecast</span></div>
+    {% if estimate.survival %}
+      <div class="chart-wrap"><svg id="survival-chart" role="img" aria-label="Survival probability at selected future time horizons"></svg></div>
+      <div class="chart-key"><span class="key-dot"></span>Estimated survival probability</div>
+      <div class="horizon-list">{% for item in estimate.survival %}<div><span>{{ item.years }} years</span><strong>{{ item.probability|floatformat:0 }}%</strong></div>{% endfor %}</div>
+      {{ estimate.survival|json_script:"survival-data" }}
+    {% else %}
+      <p class="empty-note">No horizon is supported for this profile in the available life-table data.</p>
+    {% endif %}
+  </article>
+  <article class="dashboard-card">
+    <span class="eyebrow">Model coverage</span><h2>What informed this result</h2>
+    <ul class="supported-list">{% for feature in estimate.supported_features %}<li>{{ feature }}</li>{% endfor %}</ul>
+    {% if estimate.mode == "population" %}
+      <div class="notice"><strong>Not included</strong><span>Food, sleep, occupation, BMI, lifestyle and medical-history answers do not affect this result.</span></div>
+    {% else %}
+      <div class="notice notice-warm"><strong>Demo only</strong><span>Any apparent effect of BMI or lifestyle in this synthetic model is arbitrary—not an evidence-based association.</span></div>
+    {% endif %}
+    <a class="button button-outline button-full" href="{% url 'analysis' %}">Explore What If? <span aria-hidden="true">↗</span></a>
+  </article>
+</section>
+<section class="disclaimer-band"><span class="disclaimer-mark">!</span><p><strong>Please don't use this for health decisions.</strong> Individual outcomes depend on many factors and cannot be reliably determined by this educational tool. Talk with a qualified health professional about personal health questions.</p></section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/charts.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Assessment history — LIFESPAN{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+  <span class="eyebrow">Your browser session</span>
+  <h1>Past <em>assessments.</em></h1>
+  <p>Only assessments saved in this browser session appear here.</p>
+</section>
+<section class="history-panel">
+  {% if assessments %}
+    <div class="history-table-wrap"><table class="history-table">
+      <thead><tr><th>Date</th><th>Age</th><th>Country / area</th><th>Model</th><th>Remaining years</th><th></th></tr></thead>
+      <tbody>{% for assessment in assessments %}
+        <tr><td>{{ assessment.created_at|date:"M j, Y · g:i a" }}</td><td>{{ assessment.age }}</td><td>{{ assessment.get_country_code_display }}</td>
+          <td><span class="history-mode {% if assessment.estimate_mode == 'demo' %}demo{% endif %}">{% if assessment.estimate_mode == "demo" %}Synthetic demo{% else %}Population model{% endif %}</span></td>
+          <td>~{{ assessment.estimate_remaining_years|floatformat:0 }} years</td><td><a href="{% url 'results' assessment.pk %}" class="table-link">View results →</a></td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  {% else %}
+    <div class="empty-state"><span>✳</span><h2>No assessments yet</h2><p>Complete an assessment and it will appear here for this browser session.</p><a href="{% url 'assessment' %}" class="button button-primary">Start an assessment</a></div>
+  {% endif %}
+</section>
+<p class="history-privacy">Assessment details are stored in the local SQLite database. This app has no user accounts; browser-session separation is not a substitute for production access controls.</p>
+{% endblock %}

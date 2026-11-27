@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}About the project — LIFESPAN{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+  <span class="eyebrow">About the project</span>
+  <h1>Numbers need <em>context.</em></h1>
+  <p>LIFESPAN is an educational project about the population patterns behind life expectancy—not an individual prognosis.</p>
+</section>
+<section class="content-layout">
+  <article class="prose">
+    <h2>What this application can estimate</h2>
+    <p>When you provide a locally trained model based on Human Mortality Database (HMD) period life tables, the app estimates remaining life expectancy and age-specific survival probabilities for the selected country/area, recorded sex category, and age. It holds the latest available period's mortality pattern constant into future ages. This is a period-life-table illustration, not a forecast of future medical or social change.</p>
+    <h2>What the source data cannot tell us</h2>
+    <p>HMD life tables summarize population mortality by age, sex, country, and period. They do not contain the assessment's food habits, sleep, occupation, BMI, or individual medical and family history. Those fields are therefore not used by a model trained on HMD. The app does not infer a personal effect from them.</p>
+    <h2>Demonstration mode</h2>
+    <p>Without a locally trained HMD model, the app runs a small machine-learning model trained on generated synthetic examples so that its forms, charts, and history can be explored. Its numbers and apparent relationships are illustrative inventions, not evidence, calibrated estimates, or health guidance. The interface labels these results as a synthetic demo.</p>
+    <h2>Data and privacy</h2>
+    <p>Assessments are saved in the local SQLite database and associated with the current browser session. The form does not ask for a name, email, or exact address. This is a development app, not a clinical system; anyone with access to its database or browser session may be able to view saved assessments. Avoid entering information you would not want stored locally.</p>
+  </article>
+  <aside class="callout-card">
+    <span class="callout-symbol">✳</span>
+    <h3>Important to remember</h3>
+    <p>No model can determine an individual's exact death date or time. Estimates describe statistical patterns in groups, and are not medical advice or a guarantee.</p>
+    <a href="{% url 'assessment' %}" class="button button-primary button-full">Try the assessment</a>
+  </aside>
+</section>
+<section class="source-panel">
+  <span class="eyebrow">Data source</span>
+  <h2>Human Mortality Database</h2>
+  <p>HMD period life tables provide age-specific probabilities of death and life expectancy for participating populations. HMD data constructed by the project are licensed under CC BY 4.0. Users should cite HMD and observe its attribution terms.</p>
+  <div class="source-links"><a href="https://www.mortality.org/Data/UserAgreement" rel="noreferrer">HMD terms and license ↗</a><a href="https://www.mortality.org/Data/ExplanatoryNotes" rel="noreferrer">Life-table documentation ↗</a><a href="https://www.mortality.org/Data/ZippedDataFiles" rel="noreferrer">HMD data downloads ↗</a></div>
+</section>
+{% endblock %}
